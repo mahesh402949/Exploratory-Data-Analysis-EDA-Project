@@ -1,0 +1,159 @@
+No sales_data.csv found. Generated sample sales dataset.
+
+========== DATA PREVIEW ==========
+   Order_ID Order_Date Region  ...     Sales Shipping_Cost    Profit
+0  ORD-0001 2024-12-01   East  ...  298708.5       7765.97  48241.87
+1  ORD-0002 2023-05-11   West  ...   19221.9       1466.88   -265.52
+2  ORD-0003 2023-11-10  North  ...  455612.4      17073.50  68353.82
+3  ORD-0004 2023-07-09   West  ...  119437.2       5129.56   6216.98
+4  ORD-0005 2024-10-08   East  ...   14940.0       1149.38   4079.62
+
+[5 rows x 12 columns]
+
+========== DATA SHAPE ==========
+Rows: 1000
+Columns: 12
+
+========== DATA INFO ==========
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1000 entries, 0 to 999
+Data columns (total 12 columns):
+ #   Column            Non-Null Count  Dtype         
+---  ------            --------------  -----         
+ 0   Order_ID          1000 non-null   object        
+ 1   Order_Date        1000 non-null   datetime64[ns]
+ 2   Region            1000 non-null   object        
+ 3   Segment           1000 non-null   object        
+ 4   Product_Category  1000 non-null   object        
+ 5   Product_Name      1000 non-null   object        
+ 6   Quantity          1000 non-null   int64         
+ 7   Unit_Price        1000 non-null   int64         
+ 8   Discount          1000 non-null   float64       
+ 9   Sales             1000 non-null   float64       
+ 10  Shipping_Cost     1000 non-null   float64       
+ 11  Profit            1000 non-null   float64       
+dtypes: datetime64[ns](1), float64(4), int64(2), object(5)
+memory usage: 93.9+ KB
+None
+
+========== MISSING VALUES ==========
+Order_ID            0
+Order_Date          0
+Region              0
+Segment             0
+Product_Category    0
+Product_Name        0
+Quantity            0
+Unit_Price          0
+Discount            0
+Sales               0
+Shipping_Cost       0
+Profit              0
+dtype: int64
+
+========== DUPLICATES ==========
+Duplicate rows: 0
+
+========== STATISTICAL SUMMARY ==========
+        Order_ID                  Order_Date  ... Profit_Margin Discount_Band
+count       1000                        1000  ...   1000.000000          1000
+unique      1000                         NaN  ...           NaN             4
+top     ORD-0001                         NaN  ...           NaN           Low
+freq           1                         NaN  ...           NaN           465
+mean         NaN  2023-12-30 13:59:31.200000  ...      0.131478           NaN
+min          NaN         2023-01-03 00:00:00  ...     -0.114173           NaN
+25%          NaN         2023-07-01 00:00:00  ...      0.063255           NaN
+50%          NaN         2024-01-02 00:00:00  ...      0.120781           NaN
+75%          NaN         2024-06-28 00:00:00  ...      0.193974           NaN
+max          NaN         2024-12-30 00:00:00  ...      0.329944           NaN
+std          NaN                         NaN  ...      0.093723           NaN
+
+[11 rows x 18 columns]
+
+========== NUMERIC CORRELATION MATRIX ==========
+               Quantity  Unit_Price  ...     Month  Profit_Margin
+Quantity       1.000000   -0.002266  ...  0.000167      -0.024059
+Unit_Price    -0.002266    1.000000  ... -0.005628      -0.403379
+Discount       0.010854    0.032801  ...  0.039444      -0.554275
+Sales          0.443698    0.788359  ...  0.013836      -0.271921
+Shipping_Cost  0.400361    0.718381  ... -0.002465      -0.282264
+Profit         0.354983    0.625659  ...  0.005625       0.052714
+Year           0.007971   -0.047520  ... -0.013625       0.033019
+Month          0.000167   -0.005628  ...  1.000000       0.000752
+Profit_Margin -0.024059   -0.403379  ...  0.000752       1.000000
+
+[9 rows x 9 columns]
+
+========== KPI SUMMARY ==========
+Total Sales: 103546149.8
+Average Sales per Order: 103546.15
+Total Profit: 10505659.02
+Average Profit per Order: 10505.66
+Total Quantity Sold: 4034
+Average Profit Margin: 13.15 %
+
+========== SUMMARY BY PRODUCT_CATEGORY ==========
+                  Orders  Total_Sales  ...      Avg_Sales    Avg_Profit
+Product_Category                       ...                             
+Technology           410  76834870.75  ...  187402.123780  21213.804171
+Furniture            288  24060568.80  ...   83543.641667   4029.637569
+Office Supplies      302   2650710.25  ...    8777.186258   2143.919503
+
+[3 rows x 5 columns]
+
+========== SUMMARY BY REGION ==========
+        Orders  Total_Sales  Total_Profit      Avg_Sales    Avg_Profit
+Region                                                                
+East       263  28198297.95    2802352.24  107217.862928  10655.331711
+North      254  26559611.45    2893629.20  104565.399409  11392.240945
+West       238  24799657.60    2356922.51  104200.242017   9903.035756
+South      245  23988582.80    2452755.07   97912.582857  10011.245184
+
+========== SUMMARY BY SEGMENT ==========
+             Orders  Total_Sales  Total_Profit      Avg_Sales    Avg_Profit
+Segment                                                                    
+Consumer        549  56335743.70    5742260.94  102615.197996  10459.491694
+Corporate       304  30110458.15    2938278.14   99047.559704   9665.388618
+Home Office     147  17099947.95    1825119.94  116326.176531  12415.781905
+
+========== SUMMARY BY DISCOUNT_BAND ==========
+               Orders  Total_Sales  Total_Profit      Avg_Sales    Avg_Profit
+Discount_Band                                                                
+Low               465  52538277.85    7406356.00  112985.543763  15927.647312
+Medium            384  36275377.65    2870367.19   94467.129297   7474.914557
+High              105  11146388.00     355018.04  106156.076190   3381.124190
+Very High          46   3586106.30    -126082.21   77958.832609  -2740.917609
+
+========== KEY INFLUENCING FACTORS ==========
+Variables most correlated with Profit:
+Sales            0.853663
+Shipping_Cost    0.731629
+Unit_Price       0.625659
+Quantity         0.354983
+Discount        -0.349895
+Year            -0.077563
+Profit_Margin    0.052714
+Month            0.005625
+Name: Profit, dtype: float64
+
+Variables most correlated with Sales:
+Shipping_Cost    0.913856
+Profit           0.853663
+Unit_Price       0.788359
+Quantity         0.443698
+Profit_Margin   -0.271921
+Year            -0.066011
+Discount        -0.065695
+Month            0.013836
+Name: Sales, dtype: float64
+
+========== INSIGHTS ==========
+1. Highest sales category: Technology
+2. Highest profit category: Technology
+3. Best performing region by sales: East
+4. Correlation between discount and profit: -0.35
+   Higher discounts are generally associated with lower profit.
+5. Month with highest sales: 2023-05
+
+EDA completed successfully.
+All outputs saved in: /home/user/eda_code_only/eda_outputs
